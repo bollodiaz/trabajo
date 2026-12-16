@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Don Coco - Paletería</title>
+<style>
+/* Don Coco - Hoja de Estilo */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff7ed}
+header{background:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;box-shadow:0 2px 10px #0001;z-index:10}
+.logo{font-size:28px;font-weight:900}
+.logo span{color:#f97316}
+nav a{margin:0 10px;text-decoration:none;color:#333;font-weight:700}
+.btn{background:#f97316;color:#fff;padding:10px 18px;border:none;border-radius:999px;font-weight:800;cursor:pointer}
+.hero{background:#ffedd5;padding:40px 20px;text-align:center}
+.hero h1{font-size:42px;line-height:1.1}
+.hero h1 span{color:#f97316}
+.hero p{margin:15px 0;color:#555}
+.hero-img{width:100%;max-width:800px;border-radius:20px;margin-top:20px}
+.menu{max-width:1000px;margin:30px auto;padding:0 20px}
+.menu h2{text-align:center;font-size:30px;margin-bottom:5px}
+.menu p{text-align:center;color:#666}
+.tabs{display:flex;gap:10px;justify-content:center;margin:20px 0;flex-wrap:wrap}
+.tabs button{padding:10px 18px;border-radius:999px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:700}
+.tabs button.active{background:#111;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:15px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 15px #0001}
+.card img{width:100%;height:160px;object-fit:cover}
+.card-body{padding:15px}
+.card-body h3{font-size:17px}
+.card-body p{font-size:13px;color:#777;margin:6px 0;text-align:left}
+.price{font-weight:900;font-size:18px}
+.add{width:100%;margin-top:10px;background:#f97316;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:800;cursor:pointer}
+.reserva{max-width:900px;margin:40px auto;background:#fff;padding:25px;border-radius:20px}
+.reserva h2{text-align:center}
+.reserva input,.reserva select,.reserva textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
+.reserva .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wa{background:#22c55e;color:#fff;width:100%;padding:14px;border:none;border-radius:999px;font-weight:900;font-size:16px;cursor:pointer}
+footer{background:#111;color:#fff;padding:30px 20px;text-align:center;margin-top:40px}
+#pedido{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:14px 20px;border-radius:999px;display:none;cursor:pointer;z-index:20}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🍦 Don <span>Coco</span></div>
+  <nav><a href="#menu">Menú</a><a href="#reserva">Reservación</a><a href="#contacto">Contacto</a></nav>
+  <button class="btn" onclick="verPedido()">Mi Pedido (<span id="count">0</span>)</button>
+</header>
+
+<div class="hero">
+  <span style="background:#ffedd5;padding:6px 12px;border-radius:999px">⭐ El sabor de Teocaltiche</span>
+  <h1>Paletas y Helados<br><span
