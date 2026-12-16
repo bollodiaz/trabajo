@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Don Coco - Paletería</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#FFF3E0}
+
+  /* PANTALLA DE INICIO CON EL LOGO */
+  #portada{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#FF0080,#FF6A00,#FFD700);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:#fff}
+  #portada .logo-img{font-size:120px;filter:drop-shadow(0 10px 10px #0003)}
+  #portada h1{font-size:62px;line-height:1;text-shadow:3px 3px 0 #0003;margin:10px 0}
+  #portada p{font-size:18px;font-weight:800;margin-bottom:25px}
+  #portada .galeria-portada{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:25px}
+  #portada .galeria-portada img{width:80px;height:80px;object-fit:cover;border-radius:18px;border:3px solid #fff}
+  .btn-entrar{background:#fff;color:#FF0080;padding:18px 40px;border:none;border-radius:999px;font-weight:900;font-size:22px;cursor:pointer;box-shadow:0 8px 0 #FFD700}
+  .btn-entrar:active{transform:scale(0.96)}
+
+  /* PAGINA PRINCIPAL - OCULTA AL INICIO */
+  #contenido{display:none}
+  header{background:linear-gradient(90deg,#FF0080,#FF6A00,#FFD700);padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;box-shadow:0 4px 15px #0003;z-index:10}
+  .logo{font-size:28px;font-weight:900;color:#fff}
+  .logo span{color:#FFE600}
+  nav a{margin:0 8px;text-decoration:none;color:#fff;font-weight:800}
+  .btn{background:#111;color:#fff;padding:11px 18px;border:none;border-radius:999px;font-weight:800;cursor:pointer}
+  .menu{max-width:1100px;margin:25px auto;padding:0 20px}
+  .menu h2{text-align:center;font-size:34px;color:#FF0080}
+  .menu p{text-align:center;color:#666;font-weight:700}
+  .tabs{display:flex;gap:10px;justify-content:center;margin:20px 0;flex-wrap:wrap}
+  .tabs button{padding:12px 20px;border-radius:999px;border:none;background:#fff;cursor:pointer;font-weight:800;box-shadow:0 2px 8px #0002}
+  .tabs button.active{background:linear-gradient(90deg,#FF0080,#FF6A00);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 18px #0002}
+  .card img{width:100%;height:180px;object-fit:cover}
+  .card-body{padding:15px}
+  .card-body h3{font-size:18px}
+  .card-body p{font-size:13px;color:#777;margin:6px 0;text-align:left}
+  .price{font-weight:900;font-size:20px;color:#FF0080}
+  .add{width:100%;margin-top:10px;background:linear-gradient(90deg,#FF0080,#FF6A00);color:#fff;border:none;padding:12px;border-radius:12px;font-weight:900;cursor:pointer}
+  .banner{background:linear-gradient(90deg,#00C9FF,#92FE9D);padding:25px;text-align:center;border-radius:20px;margin:30px 20px}
+  .reserva{max-width:900px;margin:20px auto;background:#fff;padding:25px;border-radius:20px;box-shadow:0 4px 15px #0002}
+  .reserva h2{text-align:center;color:#FF0080}
+  .reserva input,.reserva select,.reserva textarea{width:100%;padding:12px;margin:8px 0;border:2px solid #FFD700;border-radius:12px}
+  .reserva .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .wa{background:#22c55e;color:#fff;width:100%;padding:15px;border:none;border-radius:999px;font-weight:900;font-size:17px;cursor:pointer}
+  footer{background:#111;color:#fff;padding:30px 20px;text-align:center;margin-top:40px}
+  #pedido{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:14px 22px;border-radius:999px;display:none;cursor:pointer;z-index:20;font-weight:900}
+</style>
+</head>
+<body>
+
+<!-- 1. PANTALLA CON EL LOGO -->
+<div id="portada">
+  <div class="logo-img">🥥🍦</div>
+  <h1>Don Coco</h1>
+  <p>⭐ El sabor de Teocaltiche ⭐<br>Paletas y Helados Hechos con Amor</p>
+  <div class="galeria-portada">
+    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400">
+    <img src="https://images.unsplash.com/photo-1591073113125-e46713c829ed?w=400">
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400">
+    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400">
+  </div>
+  <!-- ESTE ES EL BOTON QUE ABRE EL MENU -->
+  <button class="btn-entrar" onclick="entrar()">🍦 Ver Menú 👇</button>
+  <p style="margin-top:15px;font-size:14px">Toca el botón para ver todas las paletas</p>
+</div>
+
+<!-- 2. PAGINA DEL MENU (SE ABRE AL PICAR EL BOTON) -->
+<div id="contenido">
+<header>
+  <div class="logo">🍦 Don <span>Coco</span></div>
+  <nav><a href="#menu">Menú</a><a href="#reserva">Reservación</a><a href="#contacto">Contacto</a></nav>
+  <button class="btn" onclick="verPedido()">Mi Pedido (<span id="count">0</span>)</button>
+</header>
+
+<div class="menu" id="menu">
+  <h2>🍧 Nuestro Menú 🍧</h2>
+  <p>Elige tus favoritas y pide por WhatsApp</p>
+  <div class="tabs">
+    <button class="active" onclick="filtrar('agua',this)">💧 Paletas de Agua</button>
+    <button onclick="filtrar('leche',this)">🥛 Paletas de Leche</button>
+    <button onclick="filtrar('helado',this)">🍨 Helados</button>
+    <button onclick="filtrar('especial',this)">⭐ Especiales</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="banner">
+  <h2>🎉 ¿Tienes fiesta? ¡Nosotros llevamos las paletas!</h2>
+  <p>Bodas, XV años, cumpleaños, escuelas y mayoreo</p>
+  <br><button class="btn-entrar" style="font-size:17px;padding:14px 26px" onclick="document.getElementById('reserva').scrollIntoView({behavior:'smooth'})">Reservar Ahora</button>
+</div>
+
+<div class="reserva" id="reserva">
+  <h2>Reserva tu Evento</h2>
+  <p style="text-align:center;color:#666">Fiestas, bodas, XV años, escuelas, mayoreo</p>
+  <div class="row"><input id="nombre" placeholder="Nombre completo *"><input id="tel" placeholder="Teléfono / WhatsApp *"></div>
+  <div class="row"><input id="fecha" type="date"><select id="tipo"><option>Fiesta / Cumpleaños</option><option>Boda</option><option>XV Años</option><option>Escuela</option><option>Mayoreo</option></select></div>
+  <input id="cant" type="number" placeholder="¿Cuántas paletas ocupas? Ej: 100">
+  <textarea id="sabores" placeholder="Sabores que quieres... Ej: 50 mango, 50 limón"></textarea>
+  <button class="wa" onclick="enviarReserva()">💬 Enviar Reservación por WhatsApp</button>
+</div>
+
+<footer id="contacto">
+  <h3>🍦 Don Coco</h3>
+  <p>Callejón del Ciervo 47, Teocaltiche, Jalisco</p>
+  <p>Lunes a Domingo: 11:00 - 21:00</p>
+  <p>WhatsApp: 346 100 7033</p>
+  <p style="margin-top:15px;font-size:13px;color:#aaa">© 2025 Don Coco. Hecho con amor en Teocaltiche.</p>
+</footer>
+</div>
+
+<div id="pedido" onclick="pedirWhatsApp()">Ver Pedido - $<span id="total">0</span> - Pedir por WhatsApp →</div>
+
+<script>
+// FUNCION DEL BOTON DE LA PORTADA
+function entrar(){
+  document.getElementById('portada').style.display='none';
+  document.getElementById('contenido').style.display='block';
+  document.getElementById('menu').scrollIntoView({behavior:'smooth'});
+}
+
+const productos = [
+  {n:"Paleta de Limón",d:"Limón natural 100% refrescante",p:22,cat:"agua",img:"https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=400"},
+  {n:"Paleta de Mango con Chile",d:"Mango, chamoy y miguelito",p:25,cat:"agua",img:"https://images.unsplash.com/photo-1591073113125-e46713c829ed?w=400"},
+  {n:"Paleta de Sandía",d:"Sandía fresca de temporada",p:22,cat:"agua",img:"https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400"},
+  {n:"Paleta de Fresa",d:"Fresa natural con trocitos",p:22,cat:"agua",img:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400"},
+  {n:"Paleta de Piña",d:"Piña dulce natural",p:22,cat:"agua",img:"https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=400"},
+  {n:"Paleta de Jamaica",d:"Flor de jamaica tradicional",p:22,cat:"agua",img:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400"},
+  {n:"Paleta de Coco",d:"Coco cremoso con trocitos",p:25,cat:"leche",img:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400"},
+  {n:"Paleta de Chocolate",d:"Chocolate cremoso tipo abuelita",p:25,cat:"leche",img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400"},
+  {n:"Paleta de 【entity-Oreo¦canonical_name=Oreo】",d:"Galleta 【entity-Oreo¦canonical_name=Oreo】 con crema",p:28,cat:"leche",img:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400"},
+  {n:"Paleta de Cajeta",d:"Cajeta quemada de Sayula",p:25,cat:"leche",img:"https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400"},
+  {n:"Paleta de Vainilla",d:"Vainilla clásica cremosa",p:25,cat:"leche",img:"https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?w=400"},
+  {n:"Paleta de Fresa con Crema",d:"La favorita de todos",p:25,cat:"leche",img:"https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=400"},
+  {n:"Helado de Vainilla",d:"Bola grande de vainilla",p:30,cat:"helado",img:"https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?w=400"},
+  {n:"Helado de Chocolate",d:"Chocolate intenso",p:30,cat:"helado",img:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400"},
+  {n:"Helado Napolitano",d:"Vainilla, chocolate y fresa",p:35,cat:"helado",img:"https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=400"},
+  {n:"Paleta Gansito",d:"Rellena de mermelada y chocolate",p:35,cat:"especial",img:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400"},
+  {n:"Mango con Chamoy Don Coco",d:"La especial de la casa",p:30,cat:"especial",img:"https://images.unsplash.com/photo-1591073113125-e46713c829ed?w=400"},
+  {n:"Fresa con 【entity-Nutella¦canonical_name=Nutella】",d:"Fresa rellena de 【entity-Nutella¦canonical_name=Nutella】",p:35,cat:"especial",img:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400"},
+];
+let carrito=[], total=0, filtro="agua";
+function mostrar(){
+  document.getElementById('grid').innerHTML = productos.filter(x=>x.cat===filtro).map(x=>`
+  <div class="card"><img src="${x.img}"><div class="card-body"><h3>${x.n}</h3><p>${x.d}</p><span class="price">$${x.p}</span><button class="add" onclick="agregar('${x.n}',${x.p})">+ Agregar</button></div></div>`).join('');
+}
+function filtrar(c,btn){filtro=c;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');mostrar();}
+function agregar(n,p){carrito.push(n);total+=p;document.getElementById('count').innerText=carrito.length;document.getElementById('total').innerText=total;document.getElementById('pedido').style.display='block';}
+function pedirWhatsApp(){
+  let msg="Hola Don Coco! Quiero pedir:%0A"+carrito.map(c=>"- "+c).join("%0A")+"%0ATotal: $"+total;
+  window.open("https://wa.me/523461007033?text="+msg);
+}
+function enviarReserva(){
+  let msg=`Hola Don Coco! Quiero reservar:%0ANombre: ${document.getElementById('nombre').value}%0AFecha: ${document.getElementById('fecha').value}%0ATipo: ${document.getElementById('tipo').value}%0ACantidad: ${document.getElementById('cant').value}%0ASabores: ${document.getElementById('sabores').value}`;
+  window.open("https://wa.me/523461007033?text="+msg);
+}
+function verPedido(){pedirWhatsApp();}
+mostrar();
+</script>
+</body>
+</html>
